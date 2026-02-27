@@ -1,0 +1,204 @@
+.my-page-container {
+  background-color: #f8f9fa;
+  padding: 10px 5%;
+  min-height: 100vh;
+}
+
+.greeting-card {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  background-color: transparent;
+  width: fit-content;
+  min-width: 400px;
+  margin-top: 40px;
+}
+
+.greeting-body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 10px 15px 10px;
+}
+
+.profile-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ddd;
+  overflow: hidden;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.greeting-text {
+  font-size: 1.8rem;
+  margin: 0;
+  color: #222;
+}
+
+.section-title-wrapper {
+  margin-bottom: 10px;
+}
+
+.bottom-sections {
+  margin-top: 30px;
+}
+
+.section-badge {
+  background-color: var(--main-orange);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-block;
+  box-shadow: 0 2px 4px rgba(230, 126, 34, 0.3);
+}
+
+.saved-news-list-container {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ddd transparent;
+}
+
+.saved-news-list-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.saved-news-list-container::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+  border-radius: 3px;
+}
+
+.saved-news-scroll {
+  display: flex;
+  padding: 5px 5px 15px 5px;
+  /* specific padding for shadow */
+  width: max-content;
+}
+
+/* Base Styles */
+.joined-chat-card {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  background-color: white;
+  /* flex: 1; Remove flex: 1 to prevent auto-growing */
+  height: 250px;
+  /* Fixed height for scrolling */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.joined-chat-body {
+  padding: 10px 20px 20px 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.joined-chat-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.joined-chat-body::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+  border-radius: 3px;
+}
+
+/* Tablet Landscape (1024px) */
+@media (max-width: 1024px) {
+
+  /* Restrict height on tablet as well */
+  .joined-chat-card {
+    height: 12.5rem;
+    min-height: auto;
+    max-height: none;
+  }
+
+  .joined-chat-body {
+    padding: 10px 20px !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .my-page-container {
+    padding: 10px 3%;
+  }
+
+  .greeting-card {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .greeting-body {
+    padding: 12px 20px;
+  }
+
+  .greeting-text {
+    font-size: 1.4rem;
+  }
+
+  .profile-circle {
+    width: 50px;
+    height: 50px;
+  }
+
+  .section-badge {
+    font-size: 0.85rem;
+    padding: 6px 16px;
+  }
+
+  /* Keep sections horizontal on mobile with 1:2 ratio */
+  .bottom-sections {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 15px;
+    --bs-gutter-y: 0.5rem;
+    /* Reduce vertical gutter (was 1.5rem) */
+  }
+
+  .section-title-wrapper {
+    margin-bottom: 4px;
+    /* Tighter title spacing */
+  }
+
+  .bottom-sections> :first-child {
+    flex: 1;
+    /* Joined chats takes 1 part */
+    min-width: 0;
+  }
+
+  .bottom-sections> :last-child {
+    flex: 2;
+    /* My info takes 2 parts (1:2 ratio) */
+    min-width: 0;
+  }
+
+  /* Make saved news cards slightly smaller on mobile */
+  .saved-news-scroll {
+    gap: 10px;
+  }
+
+  /* Reduce vertical height of both cards */
+  .joined-chat-card {
+    height: 160px;
+    /* Reduced to match MyInfo */
+    min-height: auto;
+    max-height: none;
+  }
+
+  /* Compact padding for chat body on mobile */
+  .joined-chat-body {
+    padding: 10px !important;
+  }
+}

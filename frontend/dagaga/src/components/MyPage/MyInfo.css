@@ -1,0 +1,185 @@
+.my-info-card {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  background-color: white;
+  flex: 1; /* Stretch to fill parent column */
+  overflow-x: hidden; /* Prevent horizontal scrollbar */
+}
+
+/* Fix collision with Bootstrap card-body padding */
+.my-info-card .card-body {
+  padding: 15px; /* Unified padding */
+  display: flex;
+  flex-direction: column;
+}
+
+.my-info-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0px;
+}
+
+.edit-info-btn {
+  background-color: var(--main-orange); 
+  border-color: var(--main-orange);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  min-width: 150px;
+  margin-bottom: 10px; /* Add small margin below button */
+}
+
+.edit-info-btn:hover {
+  background-color: #e09b4d;
+  border-color: #e09b4d;
+}
+
+.info-grid {
+  padding: 0 5px 10px 5px; /* Reduced side padding within grid since card has padding */
+  margin-left: 0;
+  margin-right: 0;
+  flex: 1; /* Stretch grid to fill available space */
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-label {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 1.1rem;
+  color: #222;
+  font-weight: 600;
+  overflow-wrap: break-word;
+  word-break: break-all;
+}
+
+.email-value {
+  font-size: 1rem; 
+}
+
+.mt-4 {
+  margin-top: 1rem !important; 
+}
+
+.verify-modal-content {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.verify-modal-header {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.verify-modal-title {
+  font-weight: 700;
+  color: #333;
+}
+
+.verify-modal-body {
+  padding-top: 10px;
+}
+
+.verify-input {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.verify-input:focus {
+  border-color: var(--main-orange);
+  box-shadow: 0 0 0 0.2rem rgba(230, 126, 34, 0.25);
+}
+
+.btn-verify-cancel {
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 600;
+  background-color: #f1f3f5;
+  border: none;
+  color: #495057;
+}
+
+.btn-verify-cancel:hover {
+  background-color: #e9ecef;
+  color: #212529;
+}
+
+.btn-verify-confirm {
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 600;
+  background-color: var(--main-orange);
+  border: none;
+  color: white;
+}
+
+.btn-verify-confirm:hover {
+  background-color: #e09b4d;
+}
+
+/* Tablet Landscape (1024px) */
+@media (max-width: 1024px) {
+  .my-info-card {
+    height: 100%; /* Match sibling stretched height */
+    overflow-y: visible;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .my-info-card {
+    height: 10rem;
+    overflow-y: visible;
+  }
+
+  .my-info-card .card-body {
+    padding: 10px; /* Compact padding for mobile */
+  }
+
+  .edit-info-btn {
+    min-width: 120px;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+
+  .info-grid {
+    padding: 0 15px 10px 15px;
+  }
+
+  /* Hide nickname, email, and entry date - show only view lang, native lang, and region */
+  .info-grid > :nth-child(1) {
+    display: none; /* nickname */
+  }
+
+  .info-grid > :nth-child(4) {
+    display: none; /* email */
+  }
+
+  .info-grid > :nth-child(6) {
+    display: none; /* entry date */
+  }
+
+  .info-label {
+    font-size: 0.8rem;
+  }
+
+  .info-value {
+    font-size: 1rem;
+  }
+
+  .email-value {
+    font-size: 0.9rem;
+  }
+}

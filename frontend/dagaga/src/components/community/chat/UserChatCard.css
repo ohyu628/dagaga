@@ -1,0 +1,132 @@
+.user-chat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    width: 220px; /* Base width for Korean etc. */
+    height: 190px;
+    min-width: 220px;
+    position: relative;
+    justify-content: space-between;
+    transition: transform 0.2s;
+    overflow: hidden;
+}
+
+/* Vietnamese-specific width adjustment */
+.user-chat-card.lang-vi {
+    width: 260px;
+    min-width: 260px;
+}
+
+.user-chat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Header: Avatar + Nickname */
+.chat-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+}
+
+.creator-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.creator-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #222;
+}
+
+/* Title Section */
+.chat-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #111;
+    margin: 3px 0 5px;
+    line-height: 1.2;
+    word-break: keep-all;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Footer: Button + Participant Count */
+.chat-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 3px;
+}
+
+.user-join-btn {
+    background-color: var(--main-orange);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(255, 165, 0, 0.3);
+    transition: background-color 0.2s;
+    letter-spacing: -0.5px;
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+.user-join-btn:hover {
+    background-color: #e09b4d;
+}
+
+.user-join-btn:disabled {
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.chat-participants {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 500;
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .chat-card-header {
+        display: none;
+    }
+
+    .chat-participants {
+        display: none;
+    }
+
+    .user-chat-card {
+        height: auto;
+        min-height: 80px;
+        padding: 10px;
+        /* Allow width flexibility on mobile if needed, or keep fixed */
+    }
+
+    .chat-title {
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-size: 1rem;
+    }
+
+    .user-join-btn {
+        padding: 6px 14px;
+        font-size: 0.85rem;
+    }
+}

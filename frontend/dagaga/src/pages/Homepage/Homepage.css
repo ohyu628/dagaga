@@ -1,0 +1,237 @@
+.homepage-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Remove fixed gap to allow flexibility */
+  /* gap: 3rem; */
+}
+
+.homepage-hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh; /* Occupy top half */
+  padding: 2rem;
+}
+
+/* ... existing styles ... */
+
+.homepage-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 3rem auto 0; /* Center horizontally, top spacing fixed to move it up */
+  padding: 0 0.5rem;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 3rem auto 0; /* Added top margin to move content down */
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: -5rem; /* Move slightly up */
+  margin-left: 1rem; /* Move slightly to the right */
+}
+
+.hero-tiger-mascot {
+  height: 200px;
+  width: auto;
+  margin-bottom: 5px; /* Slight spacing above the text */
+}
+
+.hero-static-text {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #333;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.hero-logo-img {
+  height: 60px; /* Increased size for better visibility */
+  width: auto;
+  transform: translateY(-4px); /* Vertical adjustment */
+  margin-right: 15px; /* Space between logo and text */
+}
+
+.hero-rotating-box {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  background: var(--main-orange);
+  padding: 0.3rem 1.5rem 0.5rem; /* Slightly more bottom padding and balanced vertical space */
+  border-radius: 1rem;
+  line-height: 1.2; /* Increased from 1 to prevent clipping descenders */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-wrap: nowrap; /* Override component's default wrap */
+  min-width: 12.5rem;
+  margin-top: 1rem; /* Move slightly down */
+}
+
+/* Swap card text info below cards */
+.swap-card-info {
+  margin-top: 4rem; /* Adjusted space below the card stack */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center horizontally under boxes */
+  text-align: center;
+  width: 100%;
+  min-height: 100px;
+}
+
+.card-text-content {
+  animation: fadeIn 0.3s ease-in;
+  transform: skewY(6deg); /* Match the cards' skew amount */
+}
+
+.card-text-content h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.card-text-content p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) skewY(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(6deg);
+  }
+}
+
+.hero-right {
+  min-height: 450px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column; /* Stack cards and text vertically */
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@keyframes pulse-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* Tablet Landscape (1024px) */
+@media (max-width: 1024px) {
+  .hero-content {
+    gap: 1.5rem;
+    grid-template-columns: 1fr 3fr; /* Keep left side smaller (25%) */
+  }
+
+  .hero-static-text {
+    font-size: 1.75rem;
+  }
+  
+  .hero-logo-img {
+      height: 20px; /* Reduced from default (which is likely larger or auto) */
+      transform: translateY(-2px);
+  }
+
+  .hero-rotating-box {
+    font-size: 1.75rem; /* Reduce font size to fit narrower column */
+    min-width: 10rem; /* Scale down min-width from 12.5rem */
+    padding: 0.4rem 1rem; /* Slightly reduce padding */
+  }
+  .hero-content .hero-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .homepage-navigation {
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+}
+
+/* Tablet Portrait / Small Laptop (768px) */
+@media (max-width: 768px) {
+  .homepage-container {
+    padding-bottom: 2rem; /* Ensure bottom spacing on scroll */
+  }
+
+  .homepage-hero-section {
+    min-height: auto; /* Remove vh constraint to be as small as content */
+    height: auto; 
+    justify-content: center;
+    padding: 2rem 1rem 1rem 1rem; /* Adjust padding: Top needs space, bottom less */
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr 1fr; /* 50/50 Split */
+    text-align: left;
+    gap: 0.5rem; /* Reduce gap within hero content */
+    padding-top: 0;
+    align-items: center;
+    height: auto; 
+  }
+
+  .hero-left {
+    align-items: center;
+  }
+
+  .hero-static-text,
+  .hero-rotating-box {
+    font-size: 1.4rem; /* Smaller font to fit side-by-side */
+  }
+  
+  .hero-rotating-box {
+    min-width: 8rem;
+    padding: 0.3rem 0.8rem;
+  }
+  
+  .hero-logo-img {
+      height: 16px;
+      transform: translateY(-2px);
+  }
+
+  /* Increase height for hero right to accommodate CardSwap nicely in 50% width */
+  .hero-right {
+    height: 12.5rem; /* ~200px in rem */
+    margin-bottom: 0;
+  }
+
+  .homepage-navigation {
+    grid-template-columns: repeat(3, 1fr); /* 3 Columns as requested */
+    max-width: 100%; /* Allow full width to fit 3 cards */
+    gap: 1rem;
+  }
+}

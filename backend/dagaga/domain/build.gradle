@@ -1,0 +1,37 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api project(':common')
+
+    // Spring Core and Context for @Service, @Value annotations
+    implementation 'org.springframework:spring-context'
+    implementation 'org.springframework.security:spring-security-crypto'
+    api 'org.springframework:spring-web'
+    api 'org.springframework.security:spring-security-core'
+    
+    // Jackson for JSON serialization
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    
+    // SLF4J for logging
+    implementation 'org.slf4j:slf4j-api'
+    
+    // JPA
+    api 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'com.h2database:h2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

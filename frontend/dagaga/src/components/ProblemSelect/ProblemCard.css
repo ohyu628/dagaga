@@ -1,0 +1,169 @@
+.problem-card {
+  position: absolute;
+  /* Uniform width for both states */
+  width: 25rem; 
+  padding: 0.9375rem 1.5625rem;
+  background-color: #d1d5db;
+  border-radius: 0.9375rem;
+  /* Transition when collapsing (active -> default): Synchronized */
+  transition: 
+    background-color 0.3s ease, 
+    height 0.3s ease, 
+    width 0.3s ease,
+    transform 0.1s linear,
+    padding 0.3s ease;
+  display: flex;
+  align-items: center; /* Vertically center content */
+  transform-origin: calc(-55vh - 3.125rem) center; 
+  left: 3.125rem; 
+  top: 50%;
+  transform: translateY(-50%); /* Center based on its own dynamic height */
+  margin-top: 0; /* Remove fixed margin offset */
+  cursor: pointer;
+  height: 5rem; /* Fixed height for default state */
+}
+
+.problem-card.semi-active {
+  background-color: var(--main-orange);
+}
+
+.problem-card.active {
+  background-color: var(--main-orange);
+  /* Width stays the same as default to be "standardized horizontally" */
+  
+  height: 8rem; /* Standardized Fixed Height */
+  width: 30rem;
+  padding: 1.875rem 2.5rem; 
+  z-index: 10; 
+  /* Transition when expanding (default -> active): Synchronized */
+  transition: 
+    background-color 0.3s ease, 
+    height 0.3s ease,
+    width 0.3s ease,
+    transform 0.1s linear,
+    padding 0.3s ease;
+}
+
+.problem-card.active .problem-text {
+  font-size: 1.125rem; /* Slightly bigger text when active */
+  transition: font-size 0.3s ease;
+}
+
+.problem-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0; /* Important for flex item truncation */
+  overflow: hidden; /* Ensure content stays inside */
+  color: white;
+}
+
+.problem-number {
+  font-size: 1.125rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.problem-text {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.4;
+  word-break: keep-all; /* Keep words together for better Korean readability */
+  transition: font-size 0.3s ease;
+}
+
+/* Collapsed state: Single line with ellipsis */
+.problem-card:not(.active) .problem-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+}
+
+/* Active state: Full text wrapping */
+.problem-card.active .problem-text {
+  font-size: 1.125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+  transition: font-size 0.3s ease;
+}
+
+.problem-arrows {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  justify-content: flex-end;
+}
+
+.problem-arrows span {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive Breakpoints */
+
+/* Laptop (1200px) */
+@media (max-width: 1200px) {
+  .problem-card {
+    /* Radius = 50vh, Left = 3.125rem (default) -> Origin = -50vh - 3.125rem */
+    transform-origin: calc(-50vh - 3.125rem) center;
+    width: 22rem;
+  }
+
+  .problem-card.active {
+    width: 28rem;
+    height: 7.5rem;
+    padding: 1.5rem 2rem;
+  }
+}
+
+/* Tablet Landscape (1024px) */
+@media (max-width: 1024px) {
+  .problem-card {
+    /* Radius = 50vh, Left = 2.5rem -> Origin = -50vh - 2.5rem */
+    left: 2.5rem;
+    transform-origin: calc(-50vh - 2.5rem) center;
+    width: 20rem;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .problem-card.active {
+    width: 26rem;
+    height: 7rem;
+    padding: 1.2rem 1.8rem;
+  }
+
+  .problem-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* Tablet Portrait (768px) */
+@media (max-width: 768px) {
+  .problem-card {
+    /* Increasing left to 5rem to space out cards visually (larger arc radius) */
+    left: 2rem;
+    /* Radius = 50vh, Left = 5rem -> Origin = -50vh - 5rem */
+    transform-origin: calc(-50vh - 5rem) center;
+    width: 16rem;
+    height: 4rem;
+    z-index: 9;
+  }
+
+  .problem-card.active {
+    width: 20rem;
+    height: 6rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .problem-card.active .problem-text {
+    font-size: 1rem;
+  }
+}

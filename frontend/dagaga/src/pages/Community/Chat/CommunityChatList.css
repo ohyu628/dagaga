@@ -1,0 +1,395 @@
+.community-chat-container {
+    padding-bottom: 50px;
+    /* background-color: #fcfcfc; */
+    min-height: calc(100vh - 80px);
+    /* Adjust based on navbar height */
+}
+
+/* Header Section */
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px 20px 13px;
+    margin-top: 20px;
+    /* Increased padding */
+    margin-bottom: 10px;
+    /* Increased margin */
+}
+
+.chat-header h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+
+.create-chat-btn {
+    font-size: 1rem;
+    box-shadow: 0 4px 6px rgba(248, 177, 94, 0.3);
+}
+
+/* Regional Chat Section (Large Card) */
+/* Regional Chat Section (Large Card) */
+.regional-chat-section {
+    margin-bottom: 30px;
+    /* Increased from 20px */
+}
+
+.section-label-badge {
+    display: inline-block;
+    background-color: #F8B15E;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.section-label-badge {
+    display: inline-block;
+    background-color: #F8B15E;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.regional-chat-card {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    height: 300px;
+    /* border-bottom removed */
+}
+
+/* ... */
+
+/* Top Section Layout */
+.top-section-layout {
+    display: flex;
+    gap: 20px;
+    /* Further reduced */
+}
+
+@media (max-width: 992px) {
+    .top-section-layout {
+        flex-direction: column;
+    }
+}
+
+/* Regional Chat Section (Large Card) */
+.regional-chat-section {
+    flex: 2;
+    /* Takes up 2/3 space */
+}
+
+/* Joined Chats Section */
+.joined-chats-section {
+    flex: 1;
+    /* Takes up 1/3 space */
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    height: 240px;
+    /* Match regional card height */
+    display: flex;
+    flex-direction: column;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.joined-chats-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    /* Space for scrollbar */
+}
+
+/* Custom scrollbar for joined list */
+.joined-chats-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.joined-chats-list::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 2px;
+}
+
+
+
+.no-joined-chats {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.regional-chat-card {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    height: 240px;
+    width: 100%;
+}
+
+.regional-card-content {
+    flex: 1;
+    padding: 30px;
+    /* Reduced padding */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.regional-card-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    /* Reduced margin */
+    color: #222;
+}
+
+.join-btn {
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(248, 177, 94, 0.4);
+}
+
+.participant-info {
+    margin-left: 8px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.regional-card-image {
+    flex: 1.2;
+    /* Take slightly more space */
+    background-color: #eee;
+}
+
+.regional-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* User Chat Section */
+.user-chat-section {
+    margin-bottom: 40px;
+}
+
+.user-chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chat-search-input {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 300px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.chat-search-input:focus {
+    border-color: #F8B15E;
+}
+
+.user-chat-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 25px;
+    padding-bottom: 20px;
+    /* Space for shadow/scrollbar */
+    scrollbar-width: thin;
+    /* Firefox */
+}
+
+/* Optional: Custom scrollbar styling */
+.user-chat-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.user-chat-grid::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+.user-chat-grid::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+/* Chat Room Creation Modal */
+.modal-content {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 20px 25px;
+}
+
+.modal-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-body .form-label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.modal-body .form-control {
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    padding: 12px 16px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.modal-body .form-control:focus {
+    border-color: #F8B15E;
+    box-shadow: 0 0 0 3px rgba(248, 177, 94, 0.1);
+    outline: none;
+}
+
+.modal-footer {
+    border-top: 1px solid #f0f0f0;
+    padding: 15px 25px;
+    gap: 10px;
+}
+
+.modal-footer button {
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.modal-footer button[variant="secondary"] {
+    background-color: #f5f5f5;
+    color: #666;
+    border: none;
+}
+
+.modal-footer button[variant="secondary"]:hover {
+    background-color: #e0e0e0;
+}
+
+.modal-footer button:not([variant="secondary"]) {
+    box-shadow: 0 4px 10px rgba(248, 177, 94, 0.3);
+}
+
+.modal-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .chat-header {
+        flex-direction: row; /* Keep horizontal */
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chat-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .create-chat-btn {
+        width: auto; /* Size to content */
+        white-space: nowrap;
+    }
+
+    .top-section-layout {
+        flex-direction: row; /* Keep horizontal */
+        gap: 10px;
+    }
+
+    .regional-chat-card {
+        height: auto;
+        min-height: 150px;
+    }
+
+    /* Hide the image section on mobile */
+    .regional-card-image {
+        display: none;
+    }
+
+    .regional-card-content {
+        padding: 20px;
+    }
+
+    .regional-card-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+    .joined-chats-section {
+        height: 150px; /* Match regional chat exact height */
+        min-height: auto;
+    }
+
+    .joined-chats-list {
+        overflow-y: auto; /* Ensure scrollbar */
+    }
+
+    /* Hide participant count on mobile */
+    .joined-chat-count {
+        display: none;
+    }
+
+    .user-chat-header {
+        flex-direction: row; /* Keep horizontal */
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .chat-search-input {
+        width: auto;
+        flex: 1;
+        max-width: 300px;
+    }
+
+    .user-chat-grid {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+}

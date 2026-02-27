@@ -1,0 +1,91 @@
+.problem-done-container {
+  /* Fixed positioning to center on screen - Robust version */
+  position: fixed;
+  inset: 0;           /* Covering full screen */
+  margin: auto;       /* Centering within inset 0 */
+  z-index: 1000;      /* Ensure it's on top */
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #6CC551; /* Green color from image reference */
+  border-radius: 20px;
+  padding: 30px 40px;
+  width: 90%; /* Responsive width */
+  max-width: 600px;
+  height: fit-content; /* Fit content vertically */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+  color: white;
+  animation: fadeIn 0.4s ease-out; /* Slightly faster for crisp feel */
+}
+
+.problem-done-message {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.problem-done-buttons {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  justify-content: center;
+}
+
+.done-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+
+.done-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.done-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9); /* Start slightly smaller */
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+  .problem-done-container {
+    padding: 20px;
+  }
+  
+  .problem-done-message {
+    font-size: 1.2rem;
+  }
+  
+  .problem-done-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .done-button {
+    justify-content: center;
+  }
+}

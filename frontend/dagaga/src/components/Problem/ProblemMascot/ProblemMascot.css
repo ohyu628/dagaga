@@ -1,0 +1,20 @@
+.problem-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0; /* 1rem에서 0으로 제거 (정확한 정렬 위해) */
+}
+
+.problem-mascot-image {
+  width: auto;
+  height: 30vh; /* 25vh에서 확대 */
+  object-fit: contain;
+  transform: scaleX(-1); /* Flip horizontally */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .problem-mascot {
+    display: none;
+  }
+}
